@@ -1,4 +1,6 @@
-# localsolver
+# 🧩 localsolver
+
+> Server solver captcha lokal dengan browser siluman camoufox, fallback ke CapSolver.
 
 Server **solver captcha lokal** — jalan di mesin sendiri, pakai browser siluman
 **camoufox** + pool halaman, dibungkus API HTTP (FastAPI). Local-first: nyoba
@@ -8,7 +10,7 @@ nyelesaiin captcha pakai browser dulu (gratis), baru fallback ke **CapSolver**
 Dibangun dari pelajaran 5 repo acuan — detail tiap repo + pola error & cara fix
 ada di [`NOTES.md`](NOTES.md).
 
-## Yang didukung
+## ✨ Yang didukung
 | Endpoint | Captcha | Param wajib |
 |---|---|---|
 | `GET /turnstile` | Cloudflare Turnstile | `url`, `sitekey` (opsional `action`, `cdata`) |
@@ -22,7 +24,7 @@ ada di [`NOTES.md`](NOTES.md).
 Pola pakai = **async**: submit → dapat `task_id` (202) → poll `/result?id=...`
 sampai `200` (sukses), `422` (gagal solve), `408` (timeout), atau `404` (expired).
 
-## Jalanin (Windows)
+## 🚀 Jalanin (Windows)
 ```powershell
 cd C:\BOT\localsolver
 .\run.ps1
@@ -39,7 +41,7 @@ copy .env.example .env
 python main.py
 ```
 
-## Contoh
+## 💡 Contoh
 ```bash
 # submit
 curl "http://127.0.0.1:5033/turnstile?url=https://target.com&sitekey=0x4AAA..."
@@ -50,13 +52,13 @@ curl "http://127.0.0.1:5033/result?id=abc..."
 # -> {"status":"success","value":"<token>","source":"local","elapsed_time":3.1}
 ```
 
-## Konfigurasi penting (`.env`)
+## ⚙️ Konfigurasi penting (`.env`)
 - `HEADLESS=false` → lihat browser-nya buat debug satu situs.
 - `THREAD` × `PAGE_COUNT` = jumlah task paralel. Naikin kalau butuh throughput (lebih berat RAM).
 - `FALLBACK_ENABLED=true` + `CAPSOLVER_API_KEY=...` → nyalain jaring pengaman API. Default mati (100% lokal/gratis).
 - `PROXY_SUPPORT=true` + isi `proxies.txt` → tiap context pakai proxy (rotasi).
 
-## Catatan
+## 📝 Catatan
 - **Target = aset/izin owner.** Tool riset keamanan, bukan buat nyerang sistem orang.
 - Log lengkap (termasuk stack error) di `logs/solver_<tanggal>.log` — ini sumber utama buat debug kalau ada yang gagal.
 - Smoke test cepat tanpa browser: `python test_smoke.py`.
